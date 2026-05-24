@@ -191,7 +191,7 @@ export default function Home() {
 
   if (hour === null) return null;
 
-  const isOpen = hour === 6 || hour === 7;
+  const isOpen = hour === 3 || hour === 4;
 
   if (!isOpen) {
     return (
