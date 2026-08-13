@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3AM LOG
 
-## Getting Started
+深夜の限られた時間だけ開く匿名SNSです。
 
-First, run the development server:
+普段とは少し違う深夜の空気の中で、その瞬間に考えていることを匿名で記録・共有できる場所を目指して制作しました。
+
+## Live Demo
+
+[3AM LOGを開く](https://3am-log.vercel.app)
+
+現在の実装では、午前3時台・4時台のみ投稿画面が開きます。それ以外の時間帯はクローズ画面が表示されます。
+
+## 主な機能
+
+- 時間帯によるアクセス制御
+- 140文字以内の匿名投稿
+- 端末ごとに匿名名を自動生成・固定
+- 投稿のリアルタイム更新
+- 「共鳴」リアクションの追加・解除
+- リアクション数の表示
+- 自分の端末から投稿した内容の削除
+- 投稿日時の表示
+- Supabaseを利用した投稿・リアクションの保存
+
+## 使用技術
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Vercel
+
+## 実装上の工夫
+
+### 深夜だけ開く仕組み
+
+ブラウザの現在時刻を取得し、指定した時間帯だけ投稿画面を表示します。時間外にはクローズ画面を表示し、作品のコンセプトを機能として表現しました。
+
+### 端末ごとの匿名ID
+
+初回アクセス時に端末用のIDを生成し、localStorageへ保存しています。同じ端末では匿名名が維持され、自分の投稿だけ削除ボタンが表示されます。
+
+### リアルタイム更新
+
+Supabase Realtimeを利用してデータベースの変更を監視し、投稿やリアクションに変化があった場合は一覧を再取得します。
+
+### 共鳴リアクション
+
+一般的な「いいね」ではなく「共鳴」という表現を使用しました。端末IDと投稿IDを組み合わせ、同じ端末からリアクションの追加と解除ができるようにしています。
+
+## 今後の改善
+
+- サーバー側での厳密な時間制御
+- Supabaseのアクセス権限と削除処理の強化
+- 投稿の自動削除処理
+- ローディング・エラー表示の追加
+- スマートフォンでの操作性改善
+- アクセシビリティの改善
+
+## ローカルでの実行
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
